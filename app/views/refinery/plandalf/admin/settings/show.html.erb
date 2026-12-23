@@ -1,0 +1,21 @@
+<%= form_with model: @settings, scope: :shop, method: :patch, url: refinery.plandalf_admin_settings_path, local: true do |f| %>
+  <% @settings.errors.full_messages.each do |message| %>
+    <p role="alert"><%= message %></p>
+  <% end %>
+  <div class="field">
+    <%= f.label :host, 'Plandalf host' %>
+    <%= f.text_field :host, class: 'widest' %>
+    <p class="help"><small>Deadline timers need your shop's own host ending in .plandalf.dev.</small></p>
+  </div>
+  <div class="field">
+    <%= f.label :mode, 'Default mode' %>
+    <%= f.select :mode, [['Live', 'live'], ['Test', 'test']] %>
+    <p class="help"><small>For Test, add your site's address in Plandalf under Settings &gt; Advanced &gt; Test domains and connect a Stripe test account; without both the checkout is live even when you choose Test.</small></p>
+  </div>
+  <div class="field"><%= f.label :every, 'Load on every page' %><%= f.check_box :every %></div>
+  <%= f.submit 'Save', class: 'button' %>
+<% end %>
+<p>In Pages, put one example in its own Body paragraph and replace course or spring.</p>
+<p>Buy button opens a Checkout. <code>[plandalf_buy_button link='course' label='Buy now']</code></p>
+<p>Inline Checkout takes payment in the page. <code>[plandalf_checkout link='course']</code></p>
+<p>Deadline timer shows time remaining. <code>[plandalf_deadline_timer timer='spring']</code></p>

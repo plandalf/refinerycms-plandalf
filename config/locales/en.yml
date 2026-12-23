@@ -1,0 +1,6 @@
+en:
+  refinery:
+    plugins:
+      plandalf:
+        title: Plandalf
+        description: Configure Checkouts and Deadline timers.
